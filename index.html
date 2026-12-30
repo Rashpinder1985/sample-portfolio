@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dr. Rashpinder Kaur | AI Educator & Engineering Education Researcher</title>
+  <style>
+    :root {
+      --primary: #1e3a8a;
+      --primary-light: #eff6ff;
+      --accent: #0284c7;
+      --text-dark: #0f172a;
+      --text-muted: #475569;
+      --bg-body: #f8fafc;
+      --bg-card: #ffffff;
+      --border: #e2e8f0;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-body);
+      color: var(--text-dark);
+      line-height: 1.6;
+    }
+
+    /* Navigation Bar */
+    header {
+      background: var(--bg-card);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+    }
+
+    .nav-container {
+      max-width: 1050px;
+      margin: 0 auto;
+      padding: 0.9rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .brand {
+      font-weight: 700;
+      font-size: 1.15rem;
+      color: var(--primary);
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .nav-btn {
+      background: transparent;
+      border: none;
+      padding: 0.5rem 0.9rem;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .nav-btn:hover {
+      background: var(--primary-light);
+      color: var(--primary);
+    }
+
+    .nav-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    /* Main Content Container */
+    main {
+      max-width: 1050px;
+      margin: 2rem auto;
+      padding: 0 1.5rem 3rem;
+    }
+
+    .page {
+      display: none;
+      animation: fadeIn 0.25s ease-in-out;
+    }
+
+    .page.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Hero Card */
+    .hero {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 2rem;
+      display: flex;
+      gap: 2rem;
+      align-items: center;
+      margin-bottom: 1.75rem;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03);
+    }
+
+    .hero-img {
+      width: 145px;
+      height: 175px;
+      object-fit: cover;
+      border-radius: 10px;
+      border: 2px solid var(--border);
+      flex-shrink: 0;
+      background: var(--primary-light);
+    }
+
+    .hero h1 {
+      font-size: 1.85rem;
+      color: var(--text-dark);
+      margin-bottom: 0.25rem;
+    }
+
+    .tagline {
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--accent);
+      margin-bottom: 0.75rem;
+    }
+
+    .contact-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 1rem;
+    }
+
+    .contact-bar a {
+      color: var(--primary);
+      text-decoration: none;
+    }
+
+    .social-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .pill {
+      display: inline-block;
+      padding: 0.35rem 0.75rem;
+      background: var(--primary-light);
+      color: var(--primary);
+      border-radius: 20px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: background 0.2s;
+    }
+
+    .pill:hover {
+      background: #dbeafe;
+    }
+
+    /* Sections & Cards */
+    .section-title {
+      font-size: 1.35rem;
+      color: var(--primary);
+      margin: 1.75rem 0 1rem;
+      padding-bottom: 0.4rem;
+      border-bottom: 2px solid var(--border);
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.4rem 1.6rem;
+      margin-bottom: 1rem;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02);
+    }
+
+    .card h3 {
+      font-size: 1.1rem;
+      color: var(--text-dark);
+      margin-bottom: 0.35rem;
+    }
+
+    .meta {
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--accent);
+      margin-bottom: 0.6rem;
+    }
+
+    .card p, .card li {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+    }
+
+    .card ul {
+      padding-left: 1.25rem;
+      margin-top: 0.4rem;
+    }
+
+    .card li {
+      margin-bottom: 0.35rem;
+    }
+
+    .btn-link {
+      display: inline-block;
+      margin-top: 0.7rem;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    .btn-link:hover {
+      text-decoration: underline;
+    }
+
+    /* Grid for Highlights / Skills */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1rem;
+    }
+
+    .badge {
+      display: inline-block;
+      background: #fef3c7;
+      color: #92400e;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 0.2rem 0.55rem;
+      border-radius: 4px;
+      margin-left: 0.4rem;
+    }
+
+    footer {
+      text-align: center;
+      padding: 1.5rem;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      border-top: 1px solid var(--border);
+      background: var(--bg-card);
+    }
+
+    @media (max-width: 680px) {
+      .hero {
+        flex-direction: column;
+        text-align: center;
+      }
+      .contact-bar, .social-pills {
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOP NAVIGATION -->
+  <header>
+    <div class="nav-container">
+      <a href="#home" class="brand" onclick="showPage('home')">Dr. Rashpinder Kaur</a>
+      <nav class="nav-links">
+        <button class="nav-btn active" data-target="home" onclick="showPage('home')">Home & Profile</button>
+        <button class="nav-btn" data-target="projects" onclick="showPage('projects')">AI & Tech Projects</button>
+        <button class="nav-btn" data-target="research" onclick="showPage('research')">Research & Patent</button>
+        <button class="nav-btn" data-target="leadership" onclick="showPage('leadership')">Teaching & Leadership</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- ==================== PAGE 1: HOME & PROFILE ==================== -->
+    <section id="home" class="page active">
+      <div class="hero">
+        <img src="profile.jpg" alt="Dr. Rashpinder Kaur" class="hero-img" onerror="this.style.display='none'" />
+        <div>
+          <h1>Dr. Rashpinder Kaur</h1>
+          <div class="tagline">AI Educator | Engineering Education Researcher | Faculty Development Leader</div>
+          <div class="contact-bar">
+            <span>📍 Mohali, Punjab, India</span>
+            <span>📧 <a href="mailto:rikku1185@gmail.com">rikku1185@gmail.com</a> | <a href="mailto:rashpinder.kaur@plaksha.edu.in">rashpinder.kaur@plaksha.edu.in</a></span>
+            <span>📞 +91-9417026756</span>
+          </div>
+          <div class="social-pills">
+            <a href="https://linkedin.com" target="_blank" class="pill">LinkedIn</a>
+            <a href="https://github.com" target="_blank" class="pill">GitHub</a>
+            <a href="https://google.com" target="_blank" class="pill">Google Scholar (Main)</a>
+            <a href="https://google.com" target="_blank" class="pill">Google Scholar (Tech)</a>
+            <a href="https://youtube.com" target="_blank" class="pill">YouTube</a>
+            <a href="https://instagram.com" target="_blank" class="pill">Instagram</a>
+          </div>
+        </div>
+      </div>
+
+      <h2 class="section-title">Executive Profile</h2>
+      <div class="card">
+        <p>
+          Dr. Rashpinder Kaur is an engineering educator, researcher, and AI educator with over <strong>15 years of teaching experience</strong> and a <strong>Ph.D. in Engineering Education</strong>. She currently serves as a <strong>Teaching Fellow at Plaksha University</strong> and previously served as Associate Professor and Assistant Professor at Chitkara University, Punjab.
+        </p>
+        <p style="margin-top: 0.75rem;">
+          Her work focuses on <strong>Artificial Intelligence in Education, Agentic AI Systems, Engineering & Computer Science Education Research, Project-Based Learning (PBL), Learning Analytics, and Outcome-Based Assessment Design</strong>. She actively leads national and international initiatives with IIT Ropar, IUCEE, the University of Colorado Boulder, ISRO, and Tecnológico de Monterrey.
+        </p>
+      </div>
+
+      <h2 class="section-title">Education & Certifications</h2>
+      <div class="grid-2">
+        <div class="card">
+          <h3>Major in Artificial Intelligence</h3>
+          <div class="meta">Indian Institute of Technology (IIT) Ropar • 2024–2025</div>
+          <p>1-year project-based specialization in Machine Learning, LLMs, and AI applications.</p>
+        </div>
+        <div class="card">
+          <h3>Ph.D. in Engineering Education</h3>
+          <div class="meta">Chitkara University, Punjab • 2017–2023</div>
+          <p><em>Thesis:</em> Qualitative Study of Conceptual Knowledge and Characterisation of Expertism in Engineering Students.</p>
+        </div>
+        <div class="card">
+          <h3>Entrepreneurship Essentials</h3>
+          <div class="meta">Harvard Business School Online • 2025</div>
+          <p>Executive certification in innovation, venture framing, and entrepreneurial strategy.</p>
+        </div>
+        <div class="card">
+          <h3>M.Tech & B.Tech in Electronics & Comm. Engg.</h3>
